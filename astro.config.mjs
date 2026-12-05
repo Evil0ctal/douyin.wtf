@@ -40,8 +40,8 @@ export default defineConfig({
         'zh-CN': 'Douyin_TikTok_Download_API',
       },
       description:
-        'A self-hosted data API for Douyin, TikTok and Bilibili. REST, MCP and a web ' +
-        'console, with an identity pool that maintains itself. Open source and free to run.',
+        'A self-hosted data API for Douyin and TikTok. REST, MCP and a web console, ' +
+        'with an identity pool that maintains itself. Open source and free to run.',
 
       // Starlight links /favicon.svg whether or not the file exists, and for a
       // long time it did not: every page asked for a 404 and every tab showed a

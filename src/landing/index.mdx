@@ -1,9 +1,9 @@
 ---
-title: Douyin, TikTok and Bilibili data API, self-hosted
-description: A self-hosted data API for Douyin, TikTok and Bilibili. REST, MCP and a web console, with an identity pool that maintains itself, watermark-free downloads and offline speech to text. Open source, free, and it runs on your own machine.
+title: Douyin and TikTok data API, self-hosted
+description: A self-hosted data API for Douyin and TikTok. REST, MCP and a web console, with an identity pool that maintains itself, watermark-free downloads and offline speech to text. Open source, free, and it runs on your own machine.
 template: splash
 hero:
-  tagline: One <code>docker compose up</code> gives you a REST API, an MCP server and a web console for Douyin, TikTok and Bilibili — on your own machine, with an identity pool that maintains itself.
+  tagline: One <code>docker compose up</code> gives you a REST API, an MCP server and a web console for Douyin and TikTok — on your own machine, with an identity pool that maintains itself.
   image:
     file: ../../assets/logo.svg
   actions:
@@ -54,10 +54,10 @@ head:
         "datePublished": "2021-11-07",
         "downloadUrl": "https://hub.docker.com/r/evil0ctal/douyin_tiktok_download_api",
         "installUrl": "https://douyin.wtf/quickstart/",
-        "keywords": "Douyin API, TikTok API, Bilibili API, 抖音API, B站API, no watermark video download, 无水印下载, self-hosted scraper, TikTok scraper, 抖音爬虫, a_bogus, X-Bogus, WBI, request signing, speech to text, offline transcription, 语音转文字, live room, trending, MCP server, REST API, Docker, open source, 视频解析, 评论采集, 作者主页, 直播间, 热榜, 批量下载",
+        "keywords": "Douyin API, TikTok API, 抖音API, no watermark video download, 无水印下载, self-hosted scraper, TikTok scraper, 抖音爬虫, a_bogus, X-Bogus, request signing, speech to text, offline transcription, 语音转文字, live room, trending, MCP server, REST API, Docker, open source, 视频解析, 评论采集, 作者主页, 直播间, 热榜, 批量下载",
         "author": { "@type": "Person", "name": "Evil0ctal", "url": "https://github.com/Evil0ctal" },
         "maintainer": { "@type": "Person", "name": "Evil0ctal", "url": "https://github.com/Evil0ctal" },
-        "description": "A self-hosted data API for Douyin, TikTok and Bilibili. REST, MCP and a web console, with a self-maintaining identity pool, a PostgreSQL archive, native request signing, watermark-free downloads and offline speech to text."
+        "description": "A self-hosted data API for Douyin and TikTok. REST, MCP and a web console, with a self-maintaining identity pool, a PostgreSQL archive, native request signing, watermark-free downloads and offline speech to text."
       }
   # The site itself, on its home page, which is where Google looks for the name
   # to show above a result instead of the bare domain.
@@ -98,10 +98,9 @@ key, nothing to install. [How to use it](#try-it-without-installing-anything).
 ## What it is
 
 **Douyin_TikTok_Download_API** is an open-source, self-hosted data API for
-[Douyin](https://www.douyin.com) (抖音), [TikTok](https://www.tiktok.com) and
-[Bilibili](https://www.bilibili.com) (哔哩哔哩). You run it on your own machine with
-one `docker compose up`. There is no hosted tier, no signup and no quota, and
-nothing is proxied through anybody else's server.
+[Douyin](https://www.douyin.com) (抖音) and [TikTok](https://www.tiktok.com). You run
+it on your own machine with one `docker compose up`. There is no hosted tier, no
+signup and no quota, and nothing is proxied through anybody else's server.
 
 It fetches posts, authors and comments, sounds, hashtags, live rooms, trending
 boards and search results, and it downloads video and image albums **without a
@@ -115,8 +114,8 @@ optional transcriber runs FunASR models in a container with no route out, so the
 audio never leaves the host and no speech API is called.
 
 It handles the awkward parts rather than leaving them to you: Douyin's
-`a_bogus` and `X-Bogus` request signatures, TikTok's and Bilibili's WBI are
-implemented natively in Python, short links are expanded and checked against an
+`a_bogus` and `X-Bogus` request signatures and TikTok's are implemented
+natively in Python, short links are expanded and checked against an
 allowlist before anything is fetched, and a post id is validated against the
 platform's own encoding so an id that cannot exist never costs an upstream
 request.
@@ -130,14 +129,13 @@ request.
     a tool call skips the second hop and the second authentication.
   </Card>
   <Card title="Cookies stop being a chore" icon="approve-check">
-    Guest identities are minted on a timer — by a headless browser for Douyin
-    and TikTok, over plain HTTP for Bilibili. The pool tests, cools and retires
-    them on its own. Your own logged-in cookies are an optional upgrade, not a
-    requirement.
+    Guest identities are minted on a timer by a headless browser. The pool
+    tests, cools and retires them on its own. Your own logged-in cookies are an
+    optional upgrade, not a requirement.
   </Card>
   <Card title="Signing is native Python" icon="seti:python">
-    `a_bogus`, `X-Bogus`, the TikTok signatures and Bilibili's WBI run
-    in-process in microseconds. The browser stays as a fallback and as a drift detector — it
+    `a_bogus`, `X-Bogus` and the TikTok signatures run in-process in
+    microseconds. The browser stays as a fallback and as a drift detector — it
     is how the instance notices the platform changed its algorithm.
   </Card>
   <Card title="It tells you when it is unwell" icon="warning">
@@ -152,10 +150,9 @@ request.
     for them.
   </Card>
   <Card title="Download, keep, transcribe" icon="download">
-    Downloads run in a small Go sidecar and show their progress as they go, and
-    a multi-part Bilibili video downloads part by part. A finished video can be
-    transcribed offline — Mandarin, with punctuation, in about a second per
-    minute of audio on two CPU cores.
+    Downloads run in a small Go sidecar and show their progress as they go. A
+    finished video can be transcribed offline — Mandarin, with punctuation, in
+    about a second per minute of audio on two CPU cores.
   </Card>
 </CardGrid>
 
@@ -168,8 +165,7 @@ request.
     1. Open [demo.douyin.wtf](https://demo.douyin.wtf). The login page arrives
        with the demo account already filled in.
     2. Sign in. You land in the console as a `demo` role.
-    3. Go to **Playground**, paste any Douyin, TikTok or Bilibili link, and press
-       Parse.
+    3. Go to **Playground**, paste any Douyin or TikTok link, and press Parse.
 
     </Steps>
   </Card>
@@ -223,7 +219,7 @@ cookie into it.
 <LinkCard title="Do I need proxies?" href="/faq/#do-i-need-proxies" description="It depends entirely on your throughput. The honest version, with numbers." />
 <LinkCard title="Does it get the video behind a live photo?" href="/faq/#does-it-get-the-video-behind-a-live-photo" description="Yes: each slide of a Douyin live photo album carries its clip, and a download stores it beside the still." />
 <LinkCard title="What can it actually fetch?" href="/faq/#what-can-it-actually-fetch" description="Every kind of read, per platform, and what a guest identity gets on each." />
-<LinkCard title="Does it support Bilibili, Xiaohongshu, Kuaishou or Weibo?" href="/faq/#does-it-support-bilibili-xiaohongshu-kuaishou-or-weibo" description="Bilibili, yes, since 5.1.6. The others not yet, and why the architecture leaves room for them." />
+<LinkCard title="Does it support Xiaohongshu, Kuaishou or Weibo?" href="/faq/#does-it-support-xiaohongshu-kuaishou-or-weibo" description="Not yet, and why the architecture leaves room for them." />
 
 ## Who pays for this
 

@@ -34,10 +34,10 @@ same thing.`
  * its title and its first section, minus the closing paragraph about the file
  * itself, which is replaced by this site's lines.
  *
- * It used to be a copy typed in here. The project added Bilibili, then
- * transcription, then live reads, and the copy kept saying "Douyin and TikTok"
- * to every model that read this site - while upstream's summary, which the
- * project does keep current, said otherwise. Falls back to a bare line rather
+ * It used to be a copy typed in here. The project added transcription, then
+ * live reads, and the copy kept describing the project as it was to every model
+ * that read this site - while upstream's summary, which the project does keep
+ * current, said otherwise. Falls back to a bare line rather
  * than failing the build: the page index below is the part a reader needs.
  */
 async function summary() {
@@ -48,7 +48,7 @@ async function summary() {
     .filter((block) => !block.startsWith('This file follows'))
     .join('\n\n')
     .trim()
-  return `${body || '> A self-hosted data API for Douyin, TikTok and Bilibili.'}\n\n${SITE_LINES}`
+  return `${body || '> A self-hosted data API for Douyin and TikTok.'}\n\n${SITE_LINES}`
 }
 
 /** Frontmatter is small and predictable here, so a full YAML parser is overkill. */
